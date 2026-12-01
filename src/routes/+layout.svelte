@@ -1,6 +1,6 @@
 <script lang="ts">
   import '../app.css';
-  import type { Snippet } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
   import { page } from '$app/state';
   import Header from '#lib/components/Header.svelte';
   import PlayerBar from '#lib/components/PlayerBar.svelte';
@@ -17,9 +17,9 @@
 
   prefs.init();
 
-  $effect(() => {
-    player.setQueue(data.queue);
-  });
+  // Set during initialisation, not in an effect: a poem page selects its track
+  // from onMount and the queue must already be there.
+  untrack(() => player.setQueue(data.queue));
 
   const lang = $derived(langFromPath(page.url.pathname));
 
