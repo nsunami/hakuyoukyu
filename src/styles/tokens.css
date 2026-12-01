@@ -1,0 +1,56 @@
+/* 白羊宮 — design tokens
+   Paper, ink, and a single vermilion. No pure black, no pure white. */
+
+:root {
+  color-scheme: light;
+
+  --paper: #f2ece0;
+  --paper-raised: #f7f2e8;
+  --paper-deep: #e7dfcf;
+  --ink: #191510;
+  --ink-2: #4e4638;
+  --ink-3: #857a67;
+  --rule: #c7bca6;
+  --rule-soft: #d9d0bd;
+
+  --shu: #a63c2a;
+  --shu-deep: #8a2f20;
+  --shu-wash: rgba(166, 60, 42, 0.08);
+
+  --serif-ja:
+    'Hakuyoukyu Mincho', 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Yu Mincho',
+    'YuMincho', 'Noto Serif JP', 'Source Han Serif JP', 'Songti SC', serif;
+  --serif-latin:
+    'Hakuyoukyu Garamond', 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino,
+    'Book Antiqua', Georgia, serif;
+
+  --shell: 66rem;
+  --gutter: clamp(1.15rem, 4vw, 3.25rem);
+  --bar-height: 4.25rem;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.25rem, 1.6rem + 2.4vw, 3.25rem);
+
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+
+  --paper: #13110e;
+  --paper-raised: #1a1713;
+  --paper-deep: #0d0b09;
+  --ink: #e9e2d3;
+  --ink-2: #b8ae9b;
+  --ink-3: #857b69;
+  --rule: #37312a;
+  --rule-soft: #2a2520;
+
+  --shu: #d3715a;
+  --shu-deep: #e08a75;
+  --shu-wash: rgba(211, 113, 90, 0.1);
+}

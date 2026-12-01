@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PoemView from '../../../views/PoemView.astro';
+import { getPoems, type Poem } from '../../../lib/poems';
+
+export async function getStaticPaths() {
+  const poems = await getPoems();
+  return poems.map((poem, index) => ({
+    params: { slug: poem.data.slug },
+    props: { poem, prev: poems[index - 1] ?? null, next: poems[index + 1] ?? null },
+  }));
+}
+
+interface Props {
+  poem: Poem;
+  prev: Poem | null;
+  next: Poem | null;
+}
+
+const { poem, prev, next } = Astro.props;
+const description = `Poem ${poem.data.order}, “${poem.data.title}”${
+  poem.data.title_en ? ` — ${poem.data.title_en}` : ''
+}, from Susukida Kyūkin’s Hakuyōkyū (1906).`;
+---
+
+<BaseLayout lang="en" path={`/poems/${poem.data.slug}/`} title={poem.data.title_en || poem.data.title} description={description}>
+  <PoemView poem={poem} prev={prev} next={next} lang="en" />
+</BaseLayout>
+
+<script>
+  import '../../../scripts/reading';
+</script>

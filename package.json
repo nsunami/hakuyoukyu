@@ -1,0 +1,17 @@
+{
+  "name": "hakuyoukyu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import": "node scripts/import-aozora.mjs",
+    "audio": "node scripts/audio.mjs",
+    "check": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "astro": "^7.4.14"
+  }
+}
