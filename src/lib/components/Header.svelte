@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { langFromPath, locale, pathWithoutBase, SITE, type Lang } from '#lib/site';
+  import { langFromPath, locale, pathWithoutBase, switchLocale, SITE, type Lang } from '#lib/site';
   import { ui } from '#lib/i18n';
   import { prefs } from '#lib/prefs.svelte';
 
@@ -35,7 +35,7 @@
     </nav>
 
     <div class="site-tools">
-      <a class="site-tools__lang" href={locale(other, path)} lang={other} hreflang={other}>
+      <a class="site-tools__lang" href={switchLocale(other, path)} lang={other} hreflang={other}>
         {t.language}
       </a>
       <button

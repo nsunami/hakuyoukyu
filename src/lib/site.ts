@@ -21,6 +21,10 @@ export const langFromPath = (pathname: string): Lang => {
   return path === '/en' || path.startsWith('/en/') ? 'en' : 'ja';
 };
 
+/** The same page, presented in `lang`. Japanese is unprefixed. */
+export const switchLocale = (lang: Lang, path: string): string =>
+  locale(lang, path === '/en' ? '/' : path.startsWith('/en/') ? path.slice(3) : path);
+
 export const SITE = {
   title: '白羊宮',
   titleReading: 'はくようきゅう',
