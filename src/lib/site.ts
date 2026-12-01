@@ -1,13 +1,25 @@
 export type Lang = 'ja' | 'en';
 
-/** Prefix for internal links. Astro's `base` only applies to routes it emits. */
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+/** Deployment base. Must match `paths.base` in vite.config.ts.
+ *  Kept absolute so links, audio and assets behave the same during SSR and in
+ *  the browser (SvelteKit's BASE_URL is relative while server rendering). */
+const BASE = '/hakuyoukyu';
 
+/** Prefix an internal route or static asset with the deployment base path. */
 export const href = (path: string): string => `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
 
-/** Path for a route in a given locale. Japanese is unprefixed. */
+/** Route for a given locale. Japanese is unprefixed. */
 export const locale = (lang: Lang, path: string): string =>
-  lang === 'en' ? href(`/en${path}`) : href(path);
+  lang === 'en' ? href(`/en${path === '/' ? '/' : path}`) : href(path);
+
+/** Strip the deployment base from a pathname. */
+export const pathWithoutBase = (pathname: string): string =>
+  BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) || '/' : pathname;
+
+export const langFromPath = (pathname: string): Lang => {
+  const path = pathWithoutBase(pathname);
+  return path === '/en' || path.startsWith('/en/') ? 'en' : 'ja';
+};
 
 export const SITE = {
   title: '白羊宮',
@@ -29,3 +41,6 @@ export const SITE = {
     created: '2017年3月11日',
   },
 } as const;
+
+/** Absolute site URL for canonical and social metadata. */
+export const absolute = (path: string): string => new URL(href(path), SITE.origin).href;

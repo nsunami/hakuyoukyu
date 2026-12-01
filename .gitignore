@@ -1,6 +1,6 @@
 node_modules/
-dist/
-.astro/
+.svelte-kit/
+build/
 audio-src/
 .DS_Store
 *.log

@@ -1,5 +1,4 @@
-/* Poem typography. Global (not scoped) because the verse is injected with
-   set:html and so carries no Astro scope attribute. */
+/* Poem typography. Global because the verse is injected with {@html}. */
 
 .poem {
   padding-block: clamp(1.5rem, 4vh, 2.75rem) 0;
@@ -79,12 +78,10 @@
 
 .toolbar button[aria-pressed='true'] {
   color: var(--ink);
-}
-
-.toolbar button[aria-pressed='true']::before {
-  content: '・';
-  color: var(--shu);
-  margin-inline-end: 0.1em;
+  text-decoration: underline;
+  text-decoration-color: var(--shu);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
 .toolbar button:disabled {
@@ -102,8 +99,9 @@
   color: var(--ink);
 }
 
-.verse[data-writing='vertical'] {
+html[data-writing='vertical'] .verse {
   writing-mode: vertical-rl;
+  width: 100%;
   text-orientation: mixed;
   height: clamp(20rem, 56vh, 37rem);
   overflow-x: auto;
@@ -112,24 +110,24 @@
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
+  mask-image: linear-gradient(to right, transparent 0, #000 1.5rem, #000 100%);
 }
 
-.verse[data-writing='vertical']::-webkit-scrollbar {
+html[data-writing='vertical'] .verse::-webkit-scrollbar {
   height: 4px;
 }
 
-.verse[data-writing='vertical']::-webkit-scrollbar-thumb {
+html[data-writing='vertical'] .verse::-webkit-scrollbar-thumb {
   background: var(--rule);
-  border-radius: 0;
 }
 
-.verse[data-writing='horizontal'] {
+html[data-writing='horizontal'] .verse {
   writing-mode: horizontal-tb;
   max-width: 46rem;
   padding-block: 1.25rem;
 }
 
-.verse[data-furigana='off'] rt {
+html[data-furigana='off'] .verse rt {
   display: none;
 }
 
@@ -145,11 +143,7 @@
   margin-block-end: 1.1em;
 }
 
-.verse[data-writing='horizontal'] .line + .line {
-  margin-block-start: 0;
-}
-
-.verse[data-writing='horizontal'] .section {
+html[data-writing='horizontal'] .verse .section {
   margin-block: 1.4em 0.6em;
 }
 
@@ -158,33 +152,11 @@
 }
 
 .verse[data-synced] .line {
-  opacity: 0.34;
+  opacity: 0.45;
 }
 
 .verse[data-synced] .line[data-active] {
   opacity: 1;
-}
-
-.verse[data-synced] .line[data-active]::before {
-  content: '';
-  position: absolute;
-  background: var(--shu);
-}
-
-.verse[data-writing='vertical'] .line[data-active]::before {
-  width: 2px;
-  height: 0.9em;
-  inset-block-start: 0;
-  inset-inline-start: -0.9em;
-}
-
-.verse[data-writing='horizontal'] .line[data-active]::before {
-  display: none;
-}
-
-/* Quiet affordance that the vertical text continues to the left. */
-.verse[data-writing='vertical']:has(.line) {
-  mask-image: linear-gradient(to right, transparent 0, #000 1.5rem, #000 100%);
 }
 
 /* ---------------------------------------------------------------- plate */
@@ -275,6 +247,7 @@
   display: grid;
   gap: 0.2rem;
   max-width: 14rem;
+  text-decoration: none;
 }
 
 .poem__pager .label {
@@ -295,4 +268,16 @@
 
 .poem__pager a:hover {
   color: var(--shu);
+}
+
+.silent-note {
+  padding-block: 1rem 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  border-top: 1px solid var(--rule-soft);
+}
+
+body:has(.player.is-live) .poem__pager {
+  margin-bottom: 5rem;
 }

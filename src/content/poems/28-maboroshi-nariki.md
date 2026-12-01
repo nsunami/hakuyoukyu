@@ -3,13 +3,21 @@ order: 28
 slug: "28-maboroshi-nariki"
 title: "幻なりき"
 reading: "まぼろしなりき"
-title_en: ""
+title_en: "It Was an Illusion"
 starred: false
 chars: 70
 source_id: "midashi3080"
 notes: []
-translation_en: []
-cues: []
+translation_en:
+  - "It was illusion, all of it—and precisely as the images of things fade away,"
+  - "the winter of the spirit given from on high at last begins to shine before my eyes."
+  - "Ah, month without gods: the leaves in the thickets scatter and grow transparent,"
+  - "and the smile of the deep-blue sky so it glimmered, faintly."
+cues:
+  - [0, 4.06]
+  - [4.74, 9.11]
+  - [10.18, 14.12]
+  - [15.02, 19.87]
 ---
 
 <div class="stanza">

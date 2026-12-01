@@ -1,9 +1,5 @@
-import { getCollection } from 'astro:content';
 import audioIndex from '../data/audio.json';
-import type { Lang } from './site';
-import { locale } from './site';
-
-export type Poem = Awaited<ReturnType<typeof getCollection<'poems'>>>[number];
+import { href, locale, type Lang } from './site';
 
 export type AudioMeta = {
   file: string;
@@ -13,15 +9,15 @@ export type AudioMeta = {
 
 const AUDIO = audioIndex as Record<string, AudioMeta>;
 
-export async function getPoems(): Promise<Poem[]> {
-  const all = await getCollection('poems');
-  return all.sort((a, b) => a.data.order - b.data.order);
-}
+export const audioFor = (slug: string): AudioMeta | null => AUDIO[slug] ?? null;
 
-export const audioFor = (poem: Poem): AudioMeta | null => AUDIO[poem.data.slug] ?? null;
+export const audioSrc = (slug: string): string | null => {
+  const audio = AUDIO[slug];
+  return audio ? href(`/audio/${audio.file}`) : null;
+};
 
-export const poemHref = (poem: Poem, lang: Lang = 'ja'): string =>
-  locale(lang, `/poems/${poem.data.slug}/`);
+export const poemHref = (slug: string, lang: Lang = 'ja'): string =>
+  locale(lang, `/poems/${slug}/`);
 
 const DIGITS = '〇一二三四五六七八九';
 
@@ -44,9 +40,4 @@ export function formatDuration(seconds: number): string {
   return `${m}:${String(sec).padStart(2, '0')}`;
 }
 
-export function totalDuration(poems: Poem[]): number {
-  return poems.reduce((sum, poem) => sum + (audioFor(poem)?.duration ?? 0), 0);
-}
-
-/** The author's ＊ footnotes are one string with embedded newlines. */
 export const noteLines = (note: string): string[] => note.split('\n');
