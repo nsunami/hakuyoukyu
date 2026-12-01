@@ -17,7 +17,7 @@
   });
 </script>
 
-<div class="player" class:is-live={track !== null}>
+<div class="player" class:is-live={track !== null} data-queue={player.queue.length} data-index={player.index}>
   <div class="player__progress">
     <div class="player__bar" aria-hidden="true">
       <span class="player__fill" style={`--p: ${progress}%`}></span>

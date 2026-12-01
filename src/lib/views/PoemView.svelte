@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { player } from '#lib/player.svelte';
   import { prefs, SIZE_LABEL, SIZE_SCALE } from '#lib/prefs.svelte';
   import { href, type Lang } from '#lib/site';
@@ -35,8 +34,18 @@
   const synced = $derived(isCurrent && player.time > 0);
   const sizeLabel = $derived(lang === 'en' ? `Text ${prefs.size.toUpperCase()}` : SIZE_LABEL[prefs.size]);
 
-  onMount(() => {
-    if (!player.playing) player.select(poem.slug);
+  let attempted = false;
+
+  // Select as soon as the queue is available, whichever mounts first.
+  $effect(() => {
+    if (attempted) return;
+    if (player.playing) {
+      attempted = true;
+      return;
+    }
+    if (!player.queue.length) return;
+    attempted = true;
+    player.select(poem.slug);
   });
 
   // Follow the recording: mark the line being read and keep it in view.
