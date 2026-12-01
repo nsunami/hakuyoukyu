@@ -21,6 +21,10 @@
   // from onMount and the queue must already be there.
   untrack(() => player.setQueue(data.queue));
 
+  if (typeof window !== 'undefined') {
+    (window as unknown as { __hakuyoukyu: unknown }).__hakuyoukyu = { player };
+  }
+
   const lang = $derived(langFromPath(page.url.pathname));
 
   $effect(() => {
