@@ -107,6 +107,7 @@ html[data-writing='vertical'] .verse {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.4rem;
+  margin-top: 2.4em;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
