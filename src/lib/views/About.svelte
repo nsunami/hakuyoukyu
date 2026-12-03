@@ -187,7 +187,7 @@
   }
 
   .about__body p {
-    line-height: 2;
+    line-height: 1.9;
     color: var(--ink-2);
   }
 
