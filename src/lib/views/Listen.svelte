@@ -138,7 +138,7 @@
 
   .listen__empty {
     padding-block: 3rem;
-    font-size: 0.9rem;
+    font-size: var(--step-0);
     color: var(--ink-2);
   }
 

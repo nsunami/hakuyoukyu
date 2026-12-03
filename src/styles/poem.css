@@ -193,8 +193,8 @@ html[data-writing='horizontal'] .verse .section {
 
 .translation__body {
   font-family: var(--serif-latin);
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: var(--step-0);
+  line-height: 1.7;
   color: var(--ink-2);
 }
 
