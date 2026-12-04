@@ -103,7 +103,7 @@ html[data-writing='vertical'] .verse {
   writing-mode: vertical-rl;
   width: 100%;
   text-orientation: mixed;
-  height: clamp(20rem, 56vh, 37rem);
+  height: var(--verse-height, clamp(20rem, 56svh, 37rem));
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.4rem;
