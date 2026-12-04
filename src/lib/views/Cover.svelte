@@ -67,7 +67,7 @@
       'plate titles'
       'foot foot';
     gap: 0 clamp(1.5rem, 4vw, 4rem);
-    min-height: calc(100dvh - 4.5rem);
+    min-height: calc(100svh - 4.5rem);
     padding-block: clamp(1.5rem, 4vh, 3rem);
     align-items: start;
   }
@@ -222,7 +222,7 @@
       flex-direction: column;
       align-items: stretch;
       gap: 1.25rem;
-      min-height: calc(100dvh - 7.5rem);
+      min-height: calc(100svh - 7.5rem);
       padding-block: 1.25rem 1.75rem;
     }
 

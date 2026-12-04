@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { player } from '#lib/player.svelte';
   import { prefs, SIZE_LABEL, SIZE_SCALE } from '#lib/prefs.svelte';
   import { href, type Lang } from '#lib/site';
@@ -35,6 +36,50 @@
   const sizeLabel = $derived(lang === 'en' ? `Text ${prefs.size.toUpperCase()}` : SIZE_LABEL[prefs.size]);
 
   let attempted = false;
+
+  // Some iOS browsers (Orion, Chrome, Brave) resize the web view as their
+  // toolbar hides, so every viewport unit changes while scrolling. In vertical
+  // writing the verse height is the column length: following that would re-wrap
+  // the poem mid-scroll and lose the reader's place. Measure once and hold it.
+  function measureVerseHeight(): void {
+    const el = verseEl;
+    if (!el || prefs.writing !== 'vertical') {
+      el?.style.removeProperty('--verse-height');
+      return;
+    }
+
+    // Same 20–37rem bounds as the CSS fallback, from the visible viewport.
+    const viewport = window.visualViewport?.height ?? window.innerHeight;
+    const height = Math.max(320, Math.min(viewport * 0.56, 592));
+    el.style.setProperty('--verse-height', `${Math.round(height)}px`);
+  }
+
+  $effect(() => {
+    // A different poem title changes the height of everything above the verse.
+    poem.slug;
+    prefs.writing;
+    measureVerseHeight();
+  });
+
+  onMount(() => {
+    let width = window.innerWidth;
+
+    // Only a width change (rotation, desktop resize) may re-measure. Height
+    // changes are the toolbar moving and must not reach the verse.
+    const onResize = () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      measureVerseHeight();
+    };
+
+    window.addEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
+    };
+  });
 
   // Select as soon as the queue is available, whichever mounts first.
   $effect(() => {
